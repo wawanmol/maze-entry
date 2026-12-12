@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lentera Labirin — Lantern Maze</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141828'/%3E%3Cpath d='M4 4h24v6H10v8h12v6H4z' fill='%238fa3d9'/%3E%3Ccircle cx='24' cy='24' r='4' fill='%233ddc84'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="app">
+  <section id="stage" aria-label="Labirin Lentera Labirin">
+    <canvas id="maze" width="880" height="670"></canvas>
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="overlay" hidden>
+      <div id="overlay-card">
+        <p id="overlay-kicker">LENTERA LABIRIN</p>
+        <h1 id="overlay-title">Kamu Keluar!</h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-stats"></div>
+        <button id="overlay-button" type="button">Level Berikutnya</button>
+      </div>
+    </div>
+  </section>
+  <aside id="panel">
+    <h1>Lentera Labirin</h1>
+    <p class="tagline">Lantern Maze — bawa lentera, petakan jalan, temukan pintu hijau.</p>
+    <div class="hud-grid">
+      <div class="hud-box"><span class="hud-label">Level</span><strong id="hud-level">1</strong></div>
+      <div class="hud-box"><span class="hud-label">Waktu</span><strong id="hud-time">0:00.0</strong></div>
+      <div class="hud-box"><span class="hud-label">Langkah</span><strong id="hud-steps">0</strong></div>
+      <div class="hud-box"><span class="hud-label">Par</span><strong id="hud-par">—</strong></div>
+      <div class="hud-box"><span class="hud-label">Kunci</span><strong id="hud-keys">0</strong></div>
+      <div class="hud-box"><span class="hud-label">Skor</span><strong id="hud-score">0</strong></div>
+    </div>
+    <p id="level-name"></p>
+    <h2>Peta — terisi seiring jalan</h2>
+    <canvas id="minimap" width="300" height="168" aria-label="Peta labirin yang terisi saat kamu berjalan"></canvas>
+    <div class="legend">
+      <span><i class="sw exit"></i>EXIT / KELUAR</span>
+      <span><i class="sw key"></i>Kunci</span>
+      <span><i class="sw door"></i>Pintu terkunci</span>
+      <span><i class="sw trail"></i>Jejakmu</span>
+    </div>
+    <p id="hint">Jalan buntu menambah +3 detik. Kunci membuka pintu merah — rute berubah, pikirkan urutannya.</p>
+    <div id="dpad" aria-label="Tombol arah">
+      <button type="button" data-dir="north" aria-label="Ke utara">▲</button>
+      <button type="button" data-dir="west" aria-label="Ke barat">◀</button>
+      <button type="button" data-dir="south" aria-label="Ke selatan">▼</button>
+      <button type="button" data-dir="east" aria-label="Ke timur">▶</button>
+    </div>
+    <div class="row">
+      <button id="btn-restart" type="button">Ulangi Level (R)</button>
+      <button id="btn-sound" type="button">Suara: Nyala (M)</button>
+    </div>
+    <p class="controls">Gerak: WASD / panah / klik sel / tombol arah. Tahan = jalan terus.</p>
+    <p id="status" role="status" aria-live="polite"></p>
+  </aside>
+</main>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
